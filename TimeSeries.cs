@@ -167,7 +167,15 @@ namespace FirstPoc
 
             double duration_s = input.Duration_s;
             double cycle_s = cycleTime_ns / 1e9;
-            int stepCount = Math.Max(1, (int)Math.Ceiling(duration_s / cycle_s));
+
+            if (cycle_s <= 0)
+                throw new ArgumentOutOfRangeException(nameof(cycleTime_ns), "Die Zykluszeit muss größer als null sein.");
+
+            int stepCount = Math.Max(1, (int)Math.Floor(duration_s / cycle_s) + 1);
+
+            string resultDirectory = Path.GetDirectoryName(Path.GetFullPath(resultCsv));
+            if (!string.IsNullOrEmpty(resultDirectory))
+                Directory.CreateDirectory(resultDirectory);
 
             _sim.EnterSteppedMode(cycleTime_ns);
 
@@ -236,6 +244,10 @@ namespace FirstPoc
 
             var stopwatch = System.Diagnostics.Stopwatch.StartNew();
             int inputRowIndex = 0;
+
+            string resultDirectory = Path.GetDirectoryName(Path.GetFullPath(resultCsv));
+            if (!string.IsNullOrEmpty(resultDirectory))
+                Directory.CreateDirectory(resultDirectory);
 
             using (var writer = new StreamWriter(resultCsv, false))
             {

@@ -51,4 +51,8 @@ dotnet restore tia_openness_smoke.csproj
 dotnet build tia_openness_smoke.csproj
 ```
 
-Passe die Pfade in `Config` und den PLCSIM-DLL-Pfad in der `.csproj` an deine installierte Siemens-Version an. Der TIA-Paketverweis kann je nach installierter TIA-Version eine konkrete Versionsnummer statt `20.0.*` benötigen.
+Passe die Pfade in `Config` und die Siemens-DLL-Pfade in der `.csproj` an deine installierte Siemens-Version an.
+
+Der aktuelle Stand lädt das kompilierten SPS-Programm absichtlich nicht in PLCSIM. Das passende Programm muss daher bereits in der virtuellen CPU vorhanden sein oder `tia.Download()` zusammen mit den Download-Callbacks aktiviert werden.
+
+Auf dem TIA-Rechner sollten nach einer ersten Buildprüfung insbesondere die Openness-DLL und die PLCSIM-Runtime-DLL unter den hinterlegten Pfaden vorhanden sein. Der .NET-Build kann nur ohne diese Assemblies nicht gegen die Siemens-APIs validiert werden.

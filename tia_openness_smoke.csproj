@@ -15,13 +15,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Platzhalter aus der Vorlage: Passe die genaue installierte TIA-Version gegebenenfalls an. -->
-    <PackageReference Include="Siemens.Collaboration.Net.TiaPortal.Openness" Version="20.0.*" />
+    <!-- TIA Openness wird lokal aus der installierten TIA-Version referenziert. -->
+    <Reference Include="Siemens.Engineering">
+      <HintPath>$(ProgramFiles)\Siemens\Automation\Portal V20\PublicAPI\V20.0.0\Siemens.Engineering.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="Siemens.Simatic.Simulation.Runtime.Api">
       <HintPath>C:\Program Files (x86)\Common Files\Siemens\PLCSIMADVANCEDV4.0\Siemens.Simatic.Simulation.Runtime.Api.x64.dll</HintPath>
+      <Private>true</Private>
     </Reference>
   </ItemGroup>
 </Project>

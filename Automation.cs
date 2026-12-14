@@ -166,6 +166,10 @@ namespace FirstPoc
             }
 
             Console.WriteLine($"After Run(): {_instance.OperatingState}");
+
+            if (_instance.OperatingState != EOperatingState.Run)
+                throw new Exception("Die virtuelle SPS ist nicht in RUN.");
+
             _instance.UpdateTagList();
         }
 
@@ -395,10 +399,10 @@ namespace FirstPoc
             ICompilable compilable = _plcSoftware.GetService<ICompilable>();
             CompilerResult result = compilable.Compile();
 
-            if (result.State != CompilerResultState.Success)
+            if (result.State == CompilerResultState.Error)
                 throw new Exception("Compilation failed.");
 
-            Console.WriteLine("Compilation successful.");
+            Console.WriteLine($"Compilation finished with state: {result.State}");
         }
 
         public void PrepareDownload()
