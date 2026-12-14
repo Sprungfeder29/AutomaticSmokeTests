@@ -1,0 +1,17 @@
+# Build-Ausgaben
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# IDE
+.vs/
+.vscode/
+
+# Laufzeit-Ausgaben
+result.csv
+
+# Windows
+Thumbs.db
+Desktop.ini
