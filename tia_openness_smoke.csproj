@@ -6,16 +6,16 @@
     <IsPackable>false</IsPackable>
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- TIA Openness wird lokal aus der installierten TIA-Version referenziert. -->
-    <Reference Include="Siemens.Engineering">
-      <HintPath>$(ProgramFiles)\Siemens\Automation\Portal V20\PublicAPI\V20.0.0\Siemens.Engineering.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Siemens.Collaboration.Net.TiaPortal.Openness" Version="20.0.*" />
   </ItemGroup>
 
   <ItemGroup>

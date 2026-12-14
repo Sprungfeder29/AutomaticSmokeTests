@@ -97,4 +97,6 @@ Passe die Pfade in `Config` und die Siemens-DLL-Pfade in der `.csproj` an deine 
 
 Der aktuelle Stand lädt das kompilierten SPS-Programm absichtlich nicht in PLCSIM. Das passende Programm muss daher bereits in der virtuellen CPU vorhanden sein oder `tia.Download()` zusammen mit den Download-Callbacks aktiviert werden.
 
-Auf dem TIA-Rechner sollten nach einer ersten Buildprüfung insbesondere die Openness-DLL und die PLCSIM-Runtime-DLL unter den hinterlegten Pfaden vorhanden sein. Der .NET-Build kann nur ohne diese Assemblies nicht gegen die Siemens-APIs validiert werden.
+Auf dem TIA-Rechner sollte das Paket `Siemens.Collaboration.Net.TiaPortal.Openness` in der konfigurierten NuGet-Quelle verfügbar sein. Falls der Paketfeed nicht erreichbar ist, stellt Siemens die DLLs über die lokale TIA-Installation bereit und der Projektverweis muss entsprechend auf die öffentliche Siemens-API umgestellt werden.
+
+Die PLCSIM-Runtime-DLL wird zusätzlich über den lokalen Referenzpfad eingebunden. Der .NET-Build kann ohne TIA-Portal und PLCSIM Advanced nicht vollständig gegen die Siemens-APIs validiert werden.
