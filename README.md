@@ -46,6 +46,7 @@ Passe in `Automation.cs` in der Klasse `Config` die folgenden Werte an:
 - `InputCsv`: vollständiger Pfad zur Eingabe-Zeitreihe
 - `ResultCsv`: vollständiger Pfad für die erzeugte Ergebnisdatei
 - `CycleTime_ns`: virtuelle SPS-Zykluszeit in Nanosekunden
+- `PlotHtml`: Pfad zur interaktiven Plotly-Ausgabe im Browser
 
 Die Beispiel-Zykluszeit beträgt `10_000_000` ns, also 10 ms.
 
@@ -72,6 +73,7 @@ Das erste Feld gilt für die virtuelle Zeit. Ein Eingangswert bleibt gültig, bi
 9. Das Programm öffnet oder verbindet das TIA-Projekt, kompiliert die PLC-Software und setzt die virtuelle CPU auf RUN.
 10. Danach wird `inputs.csv` Zeile für Zeile in den Single-Step-Zyklus eingespielt.
 11. Die gemessenen Ausgangswerte werden in `result.csv` geschrieben.
+12. Danach öffnet das Programm `result_plot.html` im Browser. Die Inputs und Outputs erscheinen in getrennten Subplots. Über die Dropdown-Menüs können einzelne Signale eingeblendet oder ausgeblendet werden. Tooltip, Zoom und Export sind direkt in Plotly verfügbar.
 
 Der deterministische Modus läuft standardmäßig über `RunStepped`. Dabei wird jeder PLC-Zyklus einzeln ausgeführt und die virtuelle SPS-Zeit verwendet.
 

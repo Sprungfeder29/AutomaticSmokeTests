@@ -45,6 +45,8 @@ namespace FirstPoc
                     var runner = new TimeSeriesRunner(sim);
                     runner.RunStepped(input, outputs, Config.ResultCsv, Config.CycleTime_ns);
 
+                    PlotlyPlotter.WriteHtml(input, outputs, Config.ResultCsv, Config.PlotHtml);
+
                     sim.Stop();
                 }
             }
@@ -65,6 +67,7 @@ namespace FirstPoc
 
         public const string InputCsv = @"C:\Users\Schabind\Documents\TIATesting\inputs.csv";
         public const string ResultCsv = @"C:\Users\Schabind\Documents\TIATesting\result.csv";
+        public const string PlotHtml = @"C:\Users\Schabind\Documents\TIATesting\result_plot.html";
 
         public const long CycleTime_ns = 10_000_000;
     }

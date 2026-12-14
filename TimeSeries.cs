@@ -322,6 +322,9 @@ namespace FirstPoc
 
             stopwatch.Stop();
             Console.WriteLine($"RealTime-Zeitreihe fertig. Ausgabe: {resultCsv}");
+
+            string plotHtml = Path.ChangeExtension(resultCsv, null) + "_plot.html";
+            PlotlyPlotter.WriteHtml(input, outputs, resultCsv, plotHtml);
         }
 
         private static string GetTypeName(SignalType type)
