@@ -39,3 +39,16 @@ Die erzeugte `result.csv` wird absichtlich nicht versioniert. Sie kann lokal in 
 - `Automation.cs`: TIA-, PLCSIM-, Konfigurations- und Hauptablaufcode
 - `TimeSeries.cs`: CSV-Parsierung, Zeitreihen-Simulation und Ergebnisexport
 - `inputs.csv`: Beispiel-Eingangsdaten
+- `tia_openness_smoke.csproj`: .NET-Projekt, Siemens-Paket- und PLCSIM-DLL-Referenzen
+- `nuget.config`: verwendet den öffentlichen NuGet-Feed
+
+## Build
+
+In einer VS-Code- oder Visual-Studio-Entwicklungsshell kann das Projekt mit NuGet-Paketwiederherstellung gebaut werden:
+
+```powershell
+dotnet restore tia_openness_smoke.csproj
+dotnet build tia_openness_smoke.csproj
+```
+
+Passe die Pfade in `Config` und den PLCSIM-DLL-Pfad in der `.csproj` an deine installierte Siemens-Version an. Der TIA-Paketverweis kann je nach installierter TIA-Version eine konkrete Versionsnummer statt `20.0.*` benötigen.
