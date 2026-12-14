@@ -72,6 +72,9 @@ namespace FirstPoc
                     throw new InvalidDataException("Die CSV-Datei enthält keine Eingangssignale.");
 
                 int lineNumber = 1;
+                bool? timestampsWereNumeric = null;
+                DateTimeOffset? firstTimestamp = null;
+
                 while (!reader.EndOfStream)
                 {
                     lineNumber++;
@@ -84,10 +87,36 @@ namespace FirstPoc
                         throw new InvalidDataException(
                             $"Zeile {lineNumber} hat {fields.Length} Spalten; erwartet: {headers.Length}.");
 
-                    if (!double.TryParse(fields[0].Trim(), NumberStyles.Float,
-                        culture, out double time_s))
+                    string timeText = fields[0].Trim();
+                    double time_s;
+
+                    if (double.TryParse(timeText, NumberStyles.Float, culture, out time_s))
+                    {
+                        if (timestampsWereNumeric == false)
+                            throw new InvalidDataException(
+                                $"Zeile {lineNumber}: Zeitwerte dürfen nicht zwischen Zahlen und Zeitstempeln wechseln.");
+
+                        timestampsWereNumeric = true;
+                    }
+                    else if (DateTimeOffset.TryParse(
+                        timeText,
+                        culture,
+                        DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.AssumeUniversal,
+                        out DateTimeOffset timestamp))
+                    {
+                        if (timestampsWereNumeric == true)
+                            throw new InvalidDataException(
+                                $"Zeile {lineNumber}: Zeitwerte dürfen nicht zwischen Zahlen und Zeitstempeln wechseln.");
+
+                        timestampsWereNumeric = false;
+                        firstTimestamp = firstTimestamp ?? timestamp;
+                        time_s = (timestamp - firstTimestamp.Value).TotalSeconds;
+                    }
+                    else
+                    {
                         throw new InvalidDataException(
-                            $"Ungültiger Zeitwert in Zeile {lineNumber}: '{fields[0]}'.");
+                            $"Ungültiger Zeitwert in Zeile {lineNumber}: '{fields[0]}'. Verwende Sekunden oder einen ISO-8601-Zeitstempel.");
+                    }
 
                     var row = new TimeSeriesRow { Time_s = time_s };
 

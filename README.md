@@ -22,7 +22,18 @@ t;inA:Int16;inB:Int16
 1.0;100;-20
 ```
 
-Die erste Spalte enthält die Zeit in Sekunden. Weitere Spalten bestehen aus `TagName:Datentyp`. Unterstützte Datentypen sind `Bool`, `Int16`, `Int32`, `Real` und `LReal`.
+Die erste Spalte enthält entweder eine Zeit in Sekunden oder einen ISO-8601-Zeitstempel. Weitere Spalten bestehen aus `TagName:Datentyp`. Unterstützte Datentypen sind `Bool`, `Int16`, `Int32`, `Real` und `LReal`.
+
+ISO-8601-Zeitstempel werden ab dem ersten Messpunkt auf die relative SPS-Zeit normalisiert:
+
+```csv
+t;inA:Int16;inB:Int16
+2026-12-14T10:00:00.000Z;0;0
+2026-12-14T10:00:00.500Z;10;5
+2026-12-14T10:00:01.000Z;100;-20
+```
+
+Die erste Zeile beginnt intern bei 0 Sekunden, danach folgen 0,5 Sekunden und 1,0 Sekunden. Verwende nicht gleichzeitig Zahlen und Zeitstempel in derselben CSV-Datei.
 
 ## Konfiguration
 
