@@ -5,8 +5,15 @@
     <PlatformTarget>x64</PlatformTarget>
     <IsPackable>false</IsPackable>
     <LangVersion>latest</LangVersion>
-    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
+
+  <itemGroup>
+    <Compile Include="Automation.cs" />
+    <Compile Include="TimeSeries.cs" />
+    <Compile Include="PlotlyPlotter.cs" />
+  </itemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
@@ -15,12 +22,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Siemens.Collaboration.Net.TiaPortal.Openness" Version="20.0.*" />
+    <PackageReference Include="Siemens.Engineering" />
+        <HintPath>C:\Program Files (x86)\Common Files\Siemens\Automation\Portal V20\PublicAPI\Siemens.Engineering.dll</HintPath>
+        <Private>true</Private>
   </ItemGroup>
 
   <ItemGroup>
     <Reference Include="Siemens.Simatic.Simulation.Runtime.Api">
-      <HintPath>C:\Program Files (x86)\Common Files\Siemens\PLCSIMADVANCEDV4.0\Siemens.Simatic.Simulation.Runtime.Api.x64.dll</HintPath>
+      <HintPath>C:\Program Files (x86)\Common Files\Siemens\PLCSIMADV\API\5.0\Siemens.Simatic.Simulation.Runtime.Api.x64.dll</HintPath>
       <Private>true</Private>
     </Reference>
   </ItemGroup>

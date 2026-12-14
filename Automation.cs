@@ -65,9 +65,9 @@ namespace FirstPoc
         public const string ProjectPath =
             @"C:\Users\Schabind\Documents\TIATesting\TIATestv2\first_steps_v20\first_steps_v20.ap20";
 
-        public const string InputCsv = @"C:\Users\Schabind\Documents\TIATesting\inputs.csv";
-        public const string ResultCsv = @"C:\Users\Schabind\Documents\TIATesting\result.csv";
-        public const string PlotHtml = @"C:\Users\Schabind\Documents\TIATesting\result_plot.html";
+        public const string InputCsv = @"C:\Users\Schabind\Documents\TIATesting\AutomaticSmokeTest-main\inputs.csv";
+        public const string ResultCsv = @"C:\Users\Schabind\Documents\TIATesting\AutomaticSmokeTest-main\result.csv";
+        public const string PlotHtml = @"C:\Users\Schabind\Documents\TIATesting\AutomaticSmokeTest-main\result_plot.html";
 
         public const long CycleTime_ns = 10_000_000;
     }
