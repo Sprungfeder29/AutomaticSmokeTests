@@ -495,6 +495,18 @@ namespace FirstPoc
         {
             Console.WriteLine("Pre-download callback.");
             InspectDownloadConfiguration(cfg);
+
+            if (cfg == null)
+                return;
+
+            Console.WriteLine("  (DOWNLOAD) Unterschiedliche Alarm- und Textlisten erkannt:");
+
+            PropertyInfo checkedProperty = cfg.GetType().GetProperty("Checked");
+            if (checkedProperty != null)
+            {
+                checkedProperty.SetValue(cfg, true, null);
+                Console.WriteLine("  (DOWNLOAD) Alarme und Textlisten werden übernommen.");
+            }
         }
 
         private static void PostDownloadCallback(DownloadConfiguration cfg)
@@ -524,6 +536,43 @@ namespace FirstPoc
                 catch (Exception ex)
                 {
                     Console.WriteLine($"  {property.Name}: <nicht lesbar: {ex.Message}>");
+                }
+            }
+
+            if (type.Name == "AlarmTextLibrariesDownload")
+            {
+                Console.WriteLine("  (DOWNLOAD) Unterschiedliche Alarm- und Textlisten erkannt:");
+
+                PropertyInfo checkedProperty = type.GetProperty("Checked");
+                if (checkedProperty != null)
+                {
+                    checkedProperty.SetValue(cfg, true, null);
+                    Console.WriteLine("  (DOWNLOAD) Alarm- und Textlisten werden übernommen.");
+                }
+            }
+
+            if (type.Name == "StartModules")
+            {
+                Console.WriteLine("  (DOWNLOAD) Module müssen nach dem Laden gestartet werden.");
+
+                PropertyInfo actionProperty = type.GetProperty("Action");
+                if (actionProperty != null)
+                {
+                    PropertyInfo noActionProperty = actionProperty.PropertyType.GetProperty("NoAction");
+                    if (noActionProperty != null)
+                        Console.WriteLine("  (DOWNLOAD) StartModules wird nicht auf NoAction gesetzt.");
+                }
+            }
+
+            if (type.Name == "OverwriteTargetLanguages")
+            {
+                Console.WriteLine("  (DOWNLOAD) Unterschiedliche Zielsprachen erkannt.");
+
+                PropertyInfo checkedProperty = type.GetProperty("Checked");
+                if (checkedProperty != null)
+                {
+                    checkedProperty.SetValue(cfg, true, null);
+                    Console.WriteLine("  (DOWNLOAD) Zielsprachen werden überschrieben.");
                 }
             }
         }
