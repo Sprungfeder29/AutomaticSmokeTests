@@ -11,6 +11,8 @@ using Siemens.Simatic.Simulation.Runtime;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Threading;
 
 namespace FirstPoc
@@ -418,17 +420,55 @@ namespace FirstPoc
             Console.WriteLine("Download provider acquired.");
 
             var configuration = _downloadProvider.Configuration;
-            var mode = configuration.Modes.Find("PN/IE");
 
-            foreach (var iface in mode.PcInterfaces)
-                Console.WriteLine($"Available Interface: {iface.Name}");
+            foreach (ConfigurationMode availableMode in configuration.Modes)
+            {
+                Console.WriteLine($"Available Mode: {availableMode.Name}");
+
+                foreach (ConfigurationPcInterface iface in availableMode.PcInterfaces)
+                    Console.WriteLine($"Available Interface: {availableMode.Name} / {iface.Name}");
+            }
+
+            ConfigurationMode mode = configuration.Modes.Find("PN/IE")
+                ?? configuration.Modes.Cast<ConfigurationMode>().FirstOrDefault();
+
+            if (mode == null)
+                throw new Exception("Keine Download-Modus-/Schnittstellenkonfiguration gefunden.");
+
+            ConfigurationPcInterface plcSimInterface = mode.PcInterfaces.Cast<ConfigurationPcInterface>()
+                .FirstOrDefault(i => i.Name.IndexOf("PLCSIM", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            if (plcSimInterface == null)
+                throw new Exception($"Keine PLCSIM-Schnittstelle im Modus '{mode.Name}' gefunden.");
+
+            if (plcSimInterface.TargetInterfaces.Count == 0)
+                throw new Exception($"Die Schnittstelle '{plcSimInterface.Name}' hat keine Zielkonfiguration.");
+
+            Console.WriteLine($"Selected Download Mode: {mode.Name}");
+            Console.WriteLine($"Selected Interface: {plcSimInterface.Name}");
+            Console.WriteLine($"Target Interfaces: {plcSimInterface.TargetInterfaces.Count}");
         }
 
         public void Download()
         {
             ConnectionConfiguration configuration = _downloadProvider.Configuration;
-            ConfigurationMode mode = configuration.Modes.Find("PN/IE");
-            ConfigurationPcInterface pcInterface = mode.PcInterfaces.Find("PLCSIM", 1);
+
+            ConfigurationMode mode = configuration.Modes.Find("PN/IE")
+                ?? configuration.Modes.Cast<ConfigurationMode>().FirstOrDefault();
+
+            if (mode == null)
+                throw new Exception("Keine Download-Moduskonfiguration gefunden.");
+
+            ConfigurationPcInterface pcInterface = mode.PcInterfaces.Cast<ConfigurationPcInterface>()
+                .FirstOrDefault(i => i.Name.IndexOf("PLCSIM", StringComparison.OrdinalIgnoreCase) >= 0)
+                ?? mode.PcInterfaces.Cast<ConfigurationPcInterface>().FirstOrDefault();
+
+            if (pcInterface == null)
+                throw new Exception($"Keine PC-Schnittstelle im Modus '{mode.Name}' gefunden.");
+
+            if (pcInterface.TargetInterfaces.Count == 0)
+                throw new Exception($"Die Schnittstelle '{pcInterface.Name}' hat kein Download-Ziel.");
+
             IConfiguration targetConfiguration = pcInterface.TargetInterfaces[0];
 
             DownloadResult result = _downloadProvider.Download(
@@ -454,11 +494,38 @@ namespace FirstPoc
         private static void PreDownloadCallback(DownloadConfiguration cfg)
         {
             Console.WriteLine("Pre-download callback.");
+            InspectDownloadConfiguration(cfg);
         }
 
         private static void PostDownloadCallback(DownloadConfiguration cfg)
         {
             Console.WriteLine("Post-download callback.");
+            InspectDownloadConfiguration(cfg);
+        }
+
+        private static void InspectDownloadConfiguration(DownloadConfiguration cfg)
+        {
+            if (cfg == null)
+            {
+                Console.WriteLine("DownloadConfiguration: null");
+                return;
+            }
+
+            Type type = cfg.GetType();
+            Console.WriteLine($"DownloadConfiguration: {type.FullName}");
+
+            foreach (PropertyInfo property in type.GetProperties(BindingFlags.Instance | BindingFlags.Public))
+            {
+                try
+                {
+                    object value = property.GetValue(cfg, null);
+                    Console.WriteLine($"  {property.Name}: {value?.ToString() ?? "null"}");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"  {property.Name}: <nicht lesbar: {ex.Message}>");
+                }
+            }
         }
     }
 
